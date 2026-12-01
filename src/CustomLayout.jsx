@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import React, { useContext, useEffect, useState } from 'react';
 
 import { Spinner } from '@openedx/paragon';
@@ -13,6 +12,7 @@ import { MainHeader, Sidebar, SidebarProvider } from 'titaned-frontend-library';
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { useIntl } from '@edx/frontend-platform/i18n';
+import { logError } from '@edx/frontend-platform/logging';
 import { AppContext } from '@edx/frontend-platform/react';
 
 import CustomGradebookPage from './containers/GradebookPage/CustomGradebookPage';
@@ -49,7 +49,7 @@ const fetchNavigationItems = async () => {
     }
     return response.data;
   } catch (error) {
-    console.warn('Failed to fetch navigation items, using defaults:', error);
+    logError(error);
     return DEFAULT_MENU_CONFIG;
   }
 };
@@ -121,7 +121,7 @@ const CustomLayout = () => {
         );
         if (response.data) { setUserMenuItemsFromAPI(response.data); }
       } catch (err) {
-        console.error('Failed to load user menu from API', err);
+        logError(err);
         setUserMenuItemsFromAPI({});
       }
     };

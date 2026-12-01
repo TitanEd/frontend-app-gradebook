@@ -82,15 +82,35 @@
   color: var(--pgn-color-text-muted);
   font-size: var(--pgn-typography-font-size-sm);
   margin-bottom: var(--pgn-spacing-spacer-2, 0.5rem);
+  // R7 (authoring / learning / communications same rule): one line; long course name ellipsizes.
+  // Divider was ~40px wide at 768px — force width auto so only .5rem gaps around '/'.
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0;
 }
 
-.ca-breadcrumb .ca-breadcrumb-icon {
+.ca-breadcrumb .ca-breadcrumb-icon,
+.ca-breadcrumb .ca-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  flex-basis: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   opacity: 0.7;
 
   .custom-icon {
     width: var(--pgn-size-icon-sm, 1rem);
     height: var(--pgn-size-icon-sm, 1rem);
-    margin-right: var(--pgn-spacing-spacer-1, 0.25rem);
+    margin-inline-end: .25rem;
   }
 
   &:hover {
@@ -100,16 +120,34 @@
 }
 
 .ca-breadcrumb .ca-breadcrumb-divider {
-  margin: 0 var(--pgn-spacing-spacer-2, 0.5rem);
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  flex-basis: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 .5rem !important;
+  padding: 0 !important;
+  text-align: center !important;
 }
 
 .ca-breadcrumb .ca-breadcrumb-current {
   color: var(--pgn-color-text-muted);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+// Same course-title style at every width (R5): match TitanEd MFEs (1.25rem / weight 700).
 .ca-title {
-  font-weight: var(--pgn-typography-font-weight-semi-bold);
-  font-size: var(--pgn-typography-font-size-h4-base, var(--pgn-typography-font-size-h3-base));
+  font-weight: var(--pgn-typography-font-weight-bold, 700);
+  font-size: 1.25rem;
+  line-height: 1.3;
   color: var(--pgn-color-text-base);
 }
 
@@ -143,6 +181,16 @@
   &:hover {
     color: var(--primary) !important;
   }
+}
+
+// core course-tabs-navigation / muted text used fixed #eaeaea / #707070
+.course-tabs-navigation {
+  border-bottom-color: var(--pgn-color-light-400);
+}
+
+.text-muted,
+.text-gray-700 {
+  color: var(--pgn-color-text-muted) !important;
 }
 
 @media (max-width: 768px) {
@@ -257,18 +305,342 @@
       border-radius: var(--pgn-size-border-radius-base);
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Gradebook (/gradebook/<courseId>) — R1–R9 phone/tablet
+  // ---------------------------------------------------------------------------
+
+  // R3: breadcrumb "My Courses" back control — arrow/icon then text, left-aligned.
+  .ca-breadcrumb .ca-breadcrumb-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    gap: .5rem;
+    text-align: left;
+    white-space: nowrap;
+
+    .custom-icon,
+    .pgn__icon,
+    .icon {
+      flex-shrink: 0;
+      margin: 0 !important;
+    }
+  }
+
+  // Course tabs strip (when present): even padding, no edge crush.
+  .course-tabs-navigation {
+    .nav-bar,
+    .nav-menu {
+      padding-block: .5rem;
+      padding-inline: .5rem;
+      box-sizing: border-box;
+    }
+  }
+
+  // Filters / search / score + bulk actions: full-width stack on phones; wrap left on tablet.
+  .gradebook-content {
+    // Filter toggle + search row (R1/R3/R7)
+    > .d-flex.justify-content-between.flex-wrap {
+      gap: .5rem;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 100%;
+
+      // Phones: Edit Filters, then search + help — each full width (SearchField was ~220px content-sized).
+      @media (max-width: 575.98px) {
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+
+        > * {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          box-sizing: border-box;
+        }
+
+        #edit-filters-btn,
+        .btn,
+        .search-container,
+        .pgn__searchfield,
+        .pgn__searchfield_wrapper,
+        .pgn__searchfield-form,
+        .form-control,
+        .pgn__form-control-decorator-group,
+        input,
+        .search-help-text {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box;
+        }
+
+        .search-help-text {
+          display: block;
+        }
+      }
+
+      // Tablet: left-aligned group — Edit Filters, then search (flex 1, max ~28rem); help under search.
+      @media (min-width: 576px) and (max-width: 991.98px) {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: flex-start !important;
+        align-items: flex-start;
+
+        #edit-filters-btn,
+        > .btn {
+          flex: 0 0 auto;
+          width: auto !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+
+        .search-container {
+          flex: 1 1 auto;
+          min-width: 0;
+          max-width: 28rem;
+          width: auto;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+
+          .pgn__searchfield,
+          .pgn__searchfield_wrapper,
+          .pgn__searchfield-form,
+          .form-control,
+          input {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0;
+            box-sizing: border-box;
+          }
+
+          .search-help-text {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+          }
+        }
+      }
+
+      @media (min-width: 992px) {
+        justify-content: space-between !important;
+        align-items: flex-start;
+      }
+    }
+
+    // Score view + bulk management action row
+    .step-2-content {
+      gap: .5rem;
+      justify-content: flex-start !important;
+      align-items: stretch !important;
+      width: 100%;
+      max-width: 100%;
+
+      @media (max-width: 575.98px) {
+        flex-direction: column !important;
+
+        > * {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          box-sizing: border-box;
+        }
+
+        .form-control,
+        select,
+        .pgn__form-control-decorator-group {
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+      }
+
+      .d-flex {
+        flex-wrap: wrap;
+        gap: .5rem;
+        justify-content: flex-start !important;
+        align-items: stretch;
+        width: 100%;
+
+        .btn,
+        .import-grades-btn {
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+        }
+
+        @media (max-width: 575.98px) {
+          flex-direction: column !important;
+
+          .btn,
+          .import-grades-btn {
+            width: 100%;
+            justify-content: center;
+          }
+        }
+      }
+    }
+
+    // Header title + View Bulk Management toggle
+    .gradebook-header-title {
+      justify-content: flex-start;
+      gap: .5rem;
+
+      @media (max-width: 575.98px) {
+        flex-direction: column;
+        align-items: stretch;
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+
+    // Intervention report download row
+    .mobile-view-intervention-report {
+      gap: .5rem;
+      justify-content: flex-start !important;
+
+      @media (max-width: 575.98px) {
+        .btn,
+        .pgn__stateful-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+
+    // Filter drawer fields full width on phones
+    @media (max-width: 575.98px) {
+      .with-sidebar .form-control,
+      .with-sidebar .pgn__form-control-decorator-group,
+      .with-sidebar select,
+      .with-sidebar .btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  // Grade table (R2 / R7): horizontal scroll in-wrapper; no fixed height on phones/tablets
+  // (avoids nested vertical scroll — page scrolls instead). Desktop keeps core 600px box.
+  .gradebook-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    position: relative;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+
+    @media (max-width: 991.98px) {
+      max-height: none !important;
+      overflow-y: visible;
+    }
+
+    .pgn__data-table-wrapper,
+    .pgn__data-table-container {
+      overflow: visible;
+      position: relative;
+      max-width: none;
+    }
+
+    .pgn__data-table {
+      width: max-content;
+      min-width: 100%;
+
+      th,
+      td,
+      .pgn__data-table-cell-wrap {
+        min-width: 8rem;
+        max-width: none;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+    }
+  }
 }
 
-// The grade table scrolls inside its own 600px box (GradesView.scss): keep the column names
-// (assignment labels) in view while scrolling through the learners. Paragon's table container
-// scrolls too (overflow: auto) and would hold the sticky header: the outer box already scrolls
-// both ways, so the inner one stays visible.
+// Grade table: keep sticky assignment headers when the (desktop) box scrolls vertically.
+// Paragon's inner table container stays visible so sticky is relative to .gradebook-container.
+.gradebook-container {
+  @media (max-width: 991.98px) {
+    max-height: none !important;
+    overflow-x: auto;
+    overflow-y: visible;
+    position: relative;
+  }
+}
+
 .gradebook-container .pgn__data-table-container {
   overflow: visible;
+  position: relative;
 }
 
 .gradebook-container .pgn__data-table thead th {
   position: sticky;
   top: 0;
   z-index: 2;
+}
+
+/* ---------------------------------------------------------------- UI-111-gradebook: customizable select
+ *
+ * Chrome/Edge 135+: the open option list uses brand colours. Firefox/Safari keep the
+ * native OS picker (cannot be styled). The closed control keeps its existing border,
+ * radius, padding, height and font — only appearance opts into base-select.
+ */
+@supports (appearance: base-select) {
+  .tels-custom-gradebook select {
+    appearance: base-select;
+    font-style: normal;
+  }
+
+  .tels-custom-gradebook select::picker(select) {
+    appearance: base-select;
+    border: 1px solid var(--pgn-color-border, var(--pgn-color-light-400));
+    border-radius: .5rem;
+    background: var(--pgn-color-bg-base);
+    padding: .25rem;
+    box-shadow: var(--pgn-elevation-box-shadow-down-2);
+    max-height: 50vh;
+  }
+
+  .tels-custom-gradebook select option {
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    color: var(--pgn-color-text-base);
+    font-style: normal;
+  }
+
+  .tels-custom-gradebook select option:hover,
+  .tels-custom-gradebook select option:focus-visible {
+    background: var(--pgn-color-primary-100, var(--pgn-color-light-200));
+  }
+
+  .tels-custom-gradebook select option:checked {
+    background: var(--pgn-color-primary-base);
+    color: var(--pgn-color-btn-text-primary, var(--pgn-color-white));
+    font-weight: 600;
+  }
+
+  .tels-custom-gradebook select option::checkmark {
+    display: none;
+  }
+
+  /* Paragon/Bootstrap paint the chevron via background-image — hide the UA picker-icon. */
+  .tels-custom-gradebook select.form-control::picker-icon,
+  .tels-custom-gradebook select.custom-select::picker-icon,
+  .tels-custom-gradebook select.pgn__form-control::picker-icon {
+    display: none;
+  }
+
+  /* Selects without a background-image chevron keep one base-select icon, tinted. */
+  .tels-custom-gradebook select:not(.form-control):not(.custom-select):not(.pgn__form-control)::picker-icon {
+    color: var(--pgn-color-text-base);
+  }
 }
