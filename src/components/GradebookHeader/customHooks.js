@@ -1,7 +1,7 @@
-/* eslint-disable no-console */
 import { useEffect, useState } from 'react';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { getConfig } from '@edx/frontend-platform';
+import { logError } from '@edx/frontend-platform/logging';
 
 const appendBrowserTimezoneToUrl = (url) => {
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -35,7 +35,7 @@ export const useCourseName = (courseId) => {
         }
       })
       .catch((error) => {
-        console.warn('Failed to fetch course name:', error);
+        logError(error);
         if (isMounted) {
           setCourseName(courseId);
         }

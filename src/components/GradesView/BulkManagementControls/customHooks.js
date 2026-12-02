@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { sendTrackEvent } from '@edx/frontend-platform/analytics';
 import { useIntl } from '@edx/frontend-platform/i18n';
+import { logError } from '@edx/frontend-platform/logging';
 
 import { StrictDict } from 'utils';
 import { filters } from 'data/constants/filters';
@@ -42,8 +43,7 @@ export const useCustomBulkManagementControls = () => {
         window.URL.revokeObjectURL(url);
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Failed to export grades:', error);
+      logError(error);
     }
   }, [courseId, formatMessage]);
 
